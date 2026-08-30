@@ -9,6 +9,7 @@
   const textView = document.getElementById('textView');
   const backBtn = document.getElementById('backBtn');
   const viewRawBtn = document.getElementById('viewRawBtn');
+  const copyTextBtn = document.getElementById('copyTextBtn');
   const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
   const fileMeta = document.getElementById('fileMeta');
   const errorBox = document.getElementById('errorBox');
@@ -49,6 +50,7 @@
     frameWrap.classList.remove('hidden');
     textView.classList.add('hidden');
     viewRawBtn.textContent = '본문 텍스트 보기';
+    copyTextBtn.classList.add('hidden');
   }
 
   async function handleFile(file) {
@@ -147,10 +149,43 @@
       textView.classList.remove('hidden');
       frameWrap.classList.add('hidden');
       viewRawBtn.textContent = '원본 렌더링 보기';
+      copyTextBtn.classList.remove('hidden');
     } else {
       textView.classList.add('hidden');
       frameWrap.classList.remove('hidden');
       viewRawBtn.textContent = '본문 텍스트 보기';
+      copyTextBtn.classList.add('hidden');
+    }
+  });
+
+  copyTextBtn.addEventListener('click', async function () {
+    if (!currentText) return;
+    const original = copyTextBtn.textContent;
+    try {
+      // 텍스트 뷰에서 사용자가 일부를 선택했다면 그 부분만, 아니면 전체
+      const sel = window.getSelection();
+      let toCopy = currentText;
+      if (sel && sel.toString().trim() && textView.contains(sel.anchorNode)) {
+        toCopy = sel.toString();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(toCopy);
+      } else {
+        // Fallback for older browsers / file:// contexts
+        const ta = document.createElement('textarea');
+        ta.value = toCopy;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      copyTextBtn.textContent = '✓ 복사됨';
+      setTimeout(function () { copyTextBtn.textContent = original; }, 1500);
+    } catch (e) {
+      copyTextBtn.textContent = '⚠ 실패';
+      setTimeout(function () { copyTextBtn.textContent = original; }, 1500);
     }
   });
 
