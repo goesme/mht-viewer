@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHT Viewer - 브라우저에서 MHT 파일 열기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📄 MHT Viewer</h1>
+  <p class="subtitle">브라우저에서 바로 <code>.mht</code> / <code>.mhtml</code> 파일을 열어보세요</p>
+</header>
+
+<main>
+  <section id="dropzone" class="dropzone">
+    <div class="dz-inner">
+      <div class="dz-icon">📥</div>
+      <p><strong>파일을 여기로 드래그</strong>하거나</p>
+      <label class="file-btn">
+        파일 선택
+        <input type="file" id="fileInput" accept=".mht,.mhtml,message/rfc822" hidden>
+      </label>
+      <p class="hint">브라우저에서 처리돼요. 서버로 업로드되지 않아요.</p>
+    </div>
+  </section>
+
+  <section id="viewer" class="viewer hidden">
+    <div class="toolbar">
+      <button id="backBtn" class="btn">← 새 파일</button>
+      <span id="fileMeta" class="meta"></span>
+      <div class="spacer"></div>
+      <button id="viewRawBtn" class="btn">본문 텍스트 보기</button>
+      <button id="downloadHtmlBtn" class="btn">HTML로 저장</button>
+    </div>
+    <div id="frameWrap" class="frame-wrap">
+      <iframe id="frame" sandbox="allow-same-origin"></iframe>
+    </div>
+    <div id="textView" class="text-view hidden"></div>
+  </section>
+
+  <section id="errorBox" class="error hidden"></section>
+</main>
+
+<footer>
+  <p>
+    MHT/MHTML은 웹페이지를 한 파일로 저장하는 MIME 기반 포맷이에요.
+    이 뷰어는 <a href="https://github.com/" target="_blank" rel="noopener">GitHub Pages</a>에서 정적으로 동작하며,
+    파일은 브라우저 안에서만 처리돼요.
+  </p>
+</footer>
+
+<script src="mht-parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
